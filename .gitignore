@@ -1,0 +1,38 @@
+# Python 和本机运行环境
+.venv/
+venv/
+.local/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+*.egg-info/
+
+# 默认不跟踪数据库、日志、导出文件及本地配置
+data/
+logs/
+runtime/
+secrets/
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.duckdb*
+*.db
+*.sqlite*
+*.wal
+*.evtx
+*.etl
+*.log
+*.json
+*.jsonl
+*.ndjson
+*.csv
+*.xml
+*.parquet
+*.zip
+
+# 仅放行经过审查的合成输入和预期结果
+!/tests/fixtures/sysmon_process_events.jsonl
+!/tests/fixtures/expected_results.json

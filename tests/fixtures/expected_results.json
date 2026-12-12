@@ -1,0 +1,42 @@
+{
+  "synthetic": true,
+  "first": {
+    "inserted": 6,
+    "failed": 3,
+    "duplicates": 0
+  },
+  "repeat": {
+    "inserted": 0,
+    "failed": 3,
+    "duplicates": 6
+  },
+  "time_order": [
+    1,
+    2,
+    4,
+    3,
+    5,
+    6
+  ],
+  "errors": {
+    "7": "Image",
+    "8": "非法 JSON",
+    "9": "ProcessId"
+  },
+  "scenarios": {
+    "normal_parent_child": [
+      1,
+      2
+    ],
+    "reused_pid": [
+      2,
+      3
+    ],
+    "missing_parent": 4,
+    "conflicting_guid": [
+      1,
+      5
+    ],
+    "missing_guid": 6
+  }
+}

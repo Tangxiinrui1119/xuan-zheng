@@ -8,7 +8,27 @@ AI 内网告警与终端日志智能研判系统。
 
 内网安全告警出现后，分析人员需要查阅 Windows 终端日志，核对相关进程及其活动。不同来源的日志格式、字段和标识各异，增加了核验成本。玄狰计划统一组织告警与终端事件，为分析人员提供能回到原始日志的关联证据、查询结果和研判草稿。
 
-当前处于技术学习与方案设计阶段，首版使用离线样本验证核心流程。
+V0.1 第一阶段已实现合成 Sysmon Event ID 1 的离线导入、校验、DuckDB 存储和查询。下文完整 MVP 仍为目标，尚未接入真实 EVTX、Chainsaw、Hayabusa 或进程关系分析。
+
+## 运行合成数据演示
+
+在仓库根目录打开 PowerShell。已验证 Windows x64、Python 3.14.7。首次配置时执行以下两行，已有项目虚拟环境可跳过。
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+运行演示和测试，无需激活虚拟环境。
+
+```powershell
+.\.venv\Scripts\python.exe .\scripts\run_demo.py
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+默认写入本地 `runtime/demo.duckdb`。空库首次新增 6 条，重复运行时新增 0 条、重复 6 条。样本末尾 3 行故意出错，每批分别登记。想复现空库效果可在演示命令末尾加 `--memory`，不改动磁盘库。
+
+请只使用[合成样本](tests/fixtures/sysmon_process_events.jsonl)。不要把真实日志替换到受版本管理的样本路径。详见[字段字典与 SQL 示例](docs/design/sysmon-field-dictionary.md)和[测试记录](docs/test-results.md)。
 
 ## 核心技术路线
 
